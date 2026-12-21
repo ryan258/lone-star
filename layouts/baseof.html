@@ -1,7 +1,7 @@
 {{ $p := site.Params -}}
 {{ $title := cond .IsHome (printf "Custom Barn Doors in %s, %s | %s" $p.city $p.region site.Title) (printf "%s | %s" .Title site.Title) -}}
 {{ $desc := .Description | default $p.description -}}
-{{/* Share image: the page's own photo, else the first photo in its folder, else the home hero. */ -}}
+{{/* Share image: the first photo in the page's folder, else its `image` param, else the home hero. */ -}}
 {{ $src := resources.Get (.Params.image | default "img/hero.webp") -}}
 {{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ $src = . }}{{ end -}}
 {{ $og := "" }}{{ with $src }}{{ $og = (.Filter images.AutoOrient).Fill "1200x630 jpg q80" }}{{ end -}}

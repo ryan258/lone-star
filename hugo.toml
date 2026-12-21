@@ -20,10 +20,9 @@ formAction = ""
 steps = ["Request a quote", "Choose a style and stain", "Jeff builds it", "Arrange pickup or ask about delivery"]
 
 [params.review]
-text = "Jeff built two large barn doors for us. They are quality, heavy duty doors, and I thought were pretty reasonably priced as well. I would recommend Jeff."
+text = "Jeff built two large barn doors for us. They are quality, heavy duty doors, and I thought were pretty reasonably priced as well."
 short = "Jeff built two large barn doors for us. They are quality, heavy duty doors."  # home page band
 author = "Tyler Gray"
-rating = "90% of reviewers recommend Lone Star Rustic Designs on Facebook"
 
 # "Other work" groups the smaller products in the nav; signs, pets and crosses set parent = "other".
 [[menus.main]]
