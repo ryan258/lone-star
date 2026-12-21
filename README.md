@@ -42,7 +42,7 @@ Business copy, contact details, service area, review text, process steps, and th
 - `baseURL`: set to the production domain before launch (`og:image`, canonical URLs, `_next`, and `sitemap.xml` depend on it).
 - `phone` / `email`: leave empty to hide `tel:`, `sms:`, and `mailto:` links.
 - `formAction`: Formspree (or compatible) POST endpoint. When empty, the `<form>` is hidden, the build warns, and Messenger/contact links are shown instead.
-- Navigation: the `main` menu is declared in page front matter; `hugo.toml` adds the "Other work" parent that signs, pets and crosses join with `parent = "other"`. The dropdown and mobile menu are native `<details>`, with zero JavaScript. The footer repeats the main menu, flattened.
+- Navigation: the `main` menu is declared in page front matter (`Barn doors`, `Gallery`, `About`); `hugo.toml` adds the `Other work` parent that signs, pets and crosses join with `parent = "other"`. The dropdown and mobile menu (below `60em`) are native `<details>`, with zero JavaScript. The footer repeats the main menu, flattened.
 
 ## Content and photos
 
@@ -65,7 +65,7 @@ Pushes to `main` deploy a staging preview via [`.github/workflows/pages.yml`](.g
 
 ## Documentation
 
-- [`AGENTS.md`](AGENTS.md) — repo-level operator rules and quick reference
+- [`AGENTS.md`](AGENTS.md) — repo-level operator rules, quick reference, and GitNexus instructions (mirrored in [`CLAUDE.md`](CLAUDE.md) with skills under `.claude/skills/gitnexus-*`)
 - [`ROADMAP.md`](ROADMAP.md) — completed work, pre-launch items, and deferred cleanup
 - [`docs/design.md`](docs/design.md) & [`docs/plan.md`](docs/plan.md) — initial one-page site design and plan
 - [`docs/design-multipage.md`](docs/design-multipage.md) & [`docs/plan-multipage.md`](docs/plan-multipage.md) — multi-page site design and plan

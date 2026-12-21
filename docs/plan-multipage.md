@@ -64,7 +64,7 @@
 
 - [x] **Step 1: Add to check.sh**: `/work/` lists projects; each project page has ≥ 1 `<img`; a temp copy with `.DS_Store` + `notes.txt` in a project folder still builds; `scripts/check-guide.sh` checks `/door-guide/`, `/doorway-worksheet/`, and `Service` JSON-LD on `/barn-doors/`.
 - [x] **Step 2: Run** → FAIL.
-- [x] **Step 3: Build** 5 projects (`arched-rails`, `split-x`, `pine`, `state-signs`, `deer`) titled by what the photo shows, plus `/door-guide/` and `/doorway-worksheet/`. Duplicate `assets/img/gallery/` copies have been removed, all 15 source photos converted to optimized `.webp`, GitHub Pages staging added (`.github/workflows/pages.yml`), and the home layout, navigation (`Other work` dropdown), and forest-green / cream / gold palette refreshed.
+- [x] **Step 3: Build** 5 projects (`arched-rails`, `split-x`, `pine`, `state-signs`, `deer`) titled by what the photo shows, plus `/door-guide/` and `/doorway-worksheet/`. Duplicate `assets/img/gallery/` copies have been removed, all 15 source photos converted to optimized `.webp`, GitHub Pages staging added (`.github/workflows/pages.yml`), and the home layout, navigation (`Other work` dropdown, `Gallery` → `/work/`, `60em` mobile breakpoint), `hugo.toml` review cleanup (unused `rating` dropped, `text` aligned verbatim), and forest-green / cream / gold palette refreshed.
 - [x] **Step 4: Run** `sh scripts/check.sh` → PASS.
 
 ### Task 4: Visual and Lighthouse check
