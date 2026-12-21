@@ -1,0 +1,90 @@
+{{ $p := site.Params -}}
+{{ $title := cond .IsHome (printf "Custom Barn Doors in %s, %s | %s" $p.city $p.region site.Title) (printf "%s | %s" .Title site.Title) -}}
+{{ $desc := .Description | default $p.description -}}
+{{/* Share image: the page's own photo, else the first photo in its folder, else the home hero. */ -}}
+{{ $src := resources.Get (.Params.image | default "img/hero.jpg") -}}
+{{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ $src = . }}{{ end -}}
+{{ $og := "" }}{{ with $src }}{{ $og = (.Filter images.AutoOrient).Fill "1200x630 jpg q80" }}{{ end -}}
+{{ $cities := slice }}
+{{ range $p.area }}
+  {{ $cities = $cities | append (dict "@type" "City" "name" . "containedInPlace" (dict "@type" "State" "name" "Arkansas")) }}
+{{ end }}
+{{ $biz := dict
+  "@type" "HomeAndConstructionBusiness"
+  "@id" (printf "%s#business" site.Home.Permalink)
+  "name" site.Title
+  "description" $p.description
+  "url" site.Home.Permalink
+  "sameAs" (slice $p.facebook)
+  "address" (dict "@type" "PostalAddress" "addressLocality" $p.city "addressRegion" $p.region "addressCountry" "US")
+  "areaServed" $cities -}}
+{{ with $p.phone }}{{ $biz = merge $biz (dict "telephone" .) }}{{ end -}}
+{{ with $p.email }}{{ $biz = merge $biz (dict "email" .) }}{{ end -}}
+{{ with $og }}{{ $biz = merge $biz (dict "image" .Permalink) }}{{ end -}}
+{{ $graph := slice $biz -}}
+{{ if eq .RelPermalink (relURL "barn-doors/") }}
+  {{ $graph = $graph | append (dict "@type" "Service" "name" "Custom sliding barn doors" "url" .Permalink "provider" (dict "@id" (index $biz "@id")) "areaServed" $cities "description" $desc) }}
+{{ end }}
+{{ if and (not .IsHome) (ne .Kind "404") -}}
+  {{ $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.Home.Permalink) -}}
+  {{ with .Parent }}{{ if not .IsHome }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end }}{{ end -}}
+  {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}
+  {{ $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{ end -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{ if .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<meta name="theme-color" content="#2a1e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with $og }}<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{{ end }}
+<style>{{ (resources.Get "css/site.css" | minify).Content | safeCSS }}</style>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+</head>
+<body>
+<a class="skip btn" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="{{ "/" | relURL }}">Lone Star <span>Rustic Designs</span></a>
+  <ul class="nav-wide">
+    {{ range site.Menus.main }}<li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}
+  </ul>
+  <a class="btn" href="{{ "quote/" | relURL }}">Get a quote</a>
+  <details class="nav-menu">
+    <summary>Menu</summary>
+    <ul>
+      {{ range site.Menus.main }}<li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}
+    </ul>
+  </details>
+</header>
+
+<main id="main" tabindex="-1">
+{{ block "main" . }}{{ end }}
+</main>
+
+<footer class="foot">
+  <p class="mark">Lone Star <span>Rustic Designs</span></p>
+  <p>Handmade in {{ $p.city }}, Arkansas, for homes across Northwest Arkansas.</p>
+  <ul class="foot-links">
+    {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+    {{ range site.Menus.footer }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+    <li><a href="{{ "quote/" | relURL }}">Get a quote</a></li>
+    <li><a href="{{ $p.facebook }}">Facebook</a></li>
+  </ul>
+  <p>&copy; {{ now.Year }} {{ site.Title }}</p>
+</footer>
+
+</body>
+</html>

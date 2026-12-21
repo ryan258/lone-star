@@ -1,0 +1,16 @@
+{{/* Responsive WebP <img>. Args: src (assets path) or res (resource), alt, sizes, eager, link.
+     Renders nothing when the image is missing, so the site builds before photos arrive. */}}
+{{ $r := .res }}
+{{ with .src }}{{ $r = resources.Get . }}{{ end }}
+{{ with $r }}
+  {{ $r = .Filter images.AutoOrient }}{{/* phone photos carry EXIF rotation; WebP output drops it */}}
+  {{ $set := slice }}
+  {{ $img := . }}
+  {{ range slice 480 960 1600 }}
+    {{ $img = $r.Resize (printf "%dx webp q75" (math.Min . $r.Width | int)) }}
+    {{ $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) }}
+  {{ end }}
+  {{ if $.link }}<a href="{{ $img.RelPermalink }}">{{ end -}}
+  <img src="{{ $img.RelPermalink }}" srcset="{{ delimit (uniq $set) ", " }}" sizes="{{ $.sizes | default "100vw" }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.alt }}"{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+  {{- if $.link }}</a>{{ end }}
+{{ end }}

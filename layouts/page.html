@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article>
+  <header class="page-head{{ if .Params.image }} has-img{{ end }}">
+    <div class="page-head-text">
+      {{ if eq .Section "work" }}<a class="back" href="{{ "work/" | relURL }}">← All projects</a>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+      {{ if and .Params.form .Params.formHeading }}<p><a class="btn" href="#quote">Get a quote</a></p>{{ end }}
+    </div>
+    {{ with .Params.image }}{{ partial "img.html" (dict "src" . "alt" ($.Params.imageAlt | default $.Title) "sizes" "(min-width: 60em) 45vw, 100vw" "eager" true) }}{{ end }}
+  </header>
+
+  {{ with .Content }}<div class="prose wrap">{{ . }}</div>{{ end }}
+
+  {{ if eq .Section "work" }}
+  {{ partial "project-detail.html" . }}
+  {{ else }}
+  {{ with .Resources.Match "*.{jpg,jpeg,png,webp}" }}
+  <div class="gallery wrap">
+    {{ range . }}{{ partial "img.html" (dict "res" . "alt" (replace (path.BaseName .Name) "-" " ") "sizes" "(min-width: 60em) 33vw, 50vw" "link" true) }}{{ end }}
+  </div>
+  {{ end }}
+
+  {{ end }}
+
+  {{ if .Params.form }}
+  <section id="quote" class="quote wrap">{{ partial "quote-form.html" (dict "heading" .Params.formHeading) }}</section>
+  {{ end }}
+</article>
+{{ end }}

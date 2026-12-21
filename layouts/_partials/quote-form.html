@@ -1,0 +1,60 @@
+{{/* Quote block: intro, other ways to reach Jeff, and the form (only when params.formAction is set).
+     Args: heading (string; empty = none, e.g. when the page h1 already says it). */}}
+{{ $p := site.Params }}
+{{ $tel := replaceRE `[^0-9+]` "" $p.phone }}
+<div class="quote-intro">
+  {{ with .heading }}<h2>{{ . }}</h2>{{ end }}
+  {{ with .heading }}<p>Tell Jeff what you have in mind. For doors, include the opening’s width and height if you know them.</p>{{ end }}
+  <ul class="reach">
+    {{ with $tel }}<li><a href="tel:{{ . }}">Call {{ $p.phone }}</a></li><li><a href="sms:{{ . }}">Text {{ $p.phone }}</a></li>{{ end }}
+    <li><a href="{{ $p.messenger }}">Message Jeff on Facebook</a></li>
+    {{ with $p.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+  </ul>
+  <p class="service-area">Serving {{ delimit $p.area ", " " and " }} and the rest of Northwest Arkansas.</p>
+{{ if not $p.formAction }}
+</div>
+<aside class="planning">
+  <h2>Planning a barn door?</h2>
+  <p>Send a photo of the whole wall through Messenger so Jeff can see the space on both sides.</p>
+  {{ template "door-resources" . }}
+</aside>
+{{ else }}
+  {{ template "door-resources" . }}
+</div>
+{{ end }}
+{{ with $p.formAction }}
+<form action="{{ . }}" method="POST">
+  <label for="f-name">Name</label>
+  <input id="f-name" name="name" autocomplete="name" required>
+  <label for="f-phone">Phone</label>
+  <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+  <label for="f-email">Email <small>(optional)</small></label>
+  <input id="f-email" name="email" type="email" autocomplete="email">
+  <label for="f-project">What do you need?</label>
+  <select id="f-project" name="project">
+    <option>Single barn door</option>
+    <option>Double barn doors</option>
+    <option>State sign</option>
+    <option>Pet silhouette</option>
+    <option>Wood-burned cross</option>
+    <option>Something else</option>
+  </select>
+  <label for="f-size">Opening size <small>(width × height, if you know it)</small></label>
+  <input id="f-size" name="size" placeholder="36 × 84 in">
+  <label for="f-notes">Anything else?</label>
+  <textarea id="f-notes" name="notes" rows="4" placeholder="Brace style, stain color, when you need it"></textarea>
+  <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="_next" value="{{ "thanks/" | absURL }}">
+  <button class="btn" type="submit">Send quote request</button>
+</form>
+{{ else }}
+{{ warnf "params.formAction is empty: quote form hidden, Messenger link shown instead. Set formAction in hugo.toml." }}
+{{ end }}
+
+{{ define "door-resources" }}
+<nav class="resources" aria-label="Barn door planning">
+  <a href="{{ "door-guide/" | relURL }}">Compare styles and finishes</a>
+  <a href="{{ "measure/" | relURL }}">How to measure</a>
+  <a href="{{ "doorway-worksheet/" | relURL }}">Print the worksheet</a>
+</nav>
+{{ end }}

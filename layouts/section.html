@@ -1,0 +1,20 @@
+{{ define "main" }}
+<header class="page-head">
+  <div class="page-head-text">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</header>
+{{ with .Content }}<div class="prose wrap">{{ . }}</div>{{ end }}
+<ul class="projects wrap">
+  {{ range .Pages.ByWeight }}
+  {{ $proj := . }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      {{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ partial "img.html" (dict "res" . "alt" $proj.Title "sizes" "(min-width: 60em) 33vw, 50vw") }}{{ end }}
+      <h2>{{ .Title }}</h2>
+    </a>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

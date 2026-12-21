@@ -1,0 +1,28 @@
+{{ $project := . }}
+{{ with .Resources.Match "*.{jpg,jpeg,png,webp}" }}
+<section class="project-photos wrap" aria-label="Project photographs">
+  {{ range $i, $photo := . }}
+    {{ $caption := replace (path.BaseName .Name) "-" " " | strings.FirstUpper }}
+    <figure>
+      {{ partial "img.html" (dict "res" . "alt" $caption "sizes" "(min-width: 60em) 52vw, 100vw" "link" true "eager" (eq $i 0)) }}
+      <figcaption>{{ $caption }}</figcaption>
+    </figure>
+  {{ end }}
+</section>
+{{ end }}
+{{ with $project.Params.story }}
+  {{ if and (eq .approved true) .quote .author }}
+    <section class="review">
+      <figure class="wrap">
+        <h2>From the customer</h2>
+        <blockquote><p>{{ .quote }}</p></blockquote>
+        <figcaption>{{ .author }}</figcaption>
+      </figure>
+    </section>
+  {{ end }}
+{{ end }}
+<div class="project-next wrap">
+  <h2>Have something similar in mind?</h2>
+  <p>Send Jeff the link to this project along with the size and finish you’d like.</p>
+  <p><a class="btn" href="{{ "quote/" | relURL }}">Ask for a quote</a> &nbsp; <a href="{{ "work/" | relURL }}">Browse all projects</a></p>
+</div>

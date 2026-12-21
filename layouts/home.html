@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{ $p := site.Params }}
+{{ $tel := replaceRE `[^0-9+]` "" $p.phone }}
+<section class="hero">
+  <div class="rail" aria-hidden="true"></div>
+  {{ partial "img.html" (dict "src" "img/hero.jpg" "alt" "Stained X-brace sliding barn door on a black rail beside an arched doorway" "sizes" "(min-width: 60em) 50vw, 100vw" "eager" true) }}
+  <div class="hero-text">
+    <div class="origin">Handmade in {{ $p.city }}, Arkansas</div>
+    <h1>Custom barn doors</h1>
+    <p>Jeff builds solid wood sliding doors to fit your home, from the first cut to the final coat of stain.</p>
+    <p class="ctas">
+      <a class="btn" href="#quote">Get a quote</a>
+      <a class="btn ghost" href="{{ "door-guide/" | relURL }}">Compare doors</a>
+      {{ with $tel }}<a class="btn ghost" href="tel:{{ . }}">Call {{ $p.phone }}</a>{{ end }}
+    </p>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <h2>What Jeff builds</h2>
+  <div class="products">
+    {{ range $i, $_ := (where site.RegularPages "Params.card" "!=" nil).ByWeight }}
+    <article>
+      <a href="{{ .RelPermalink }}">
+        {{ partial "img.html" (dict "src" .Params.image "alt" .Params.imageAlt "sizes" (cond (eq $i 0) "(min-width: 60em) 25vw, 100vw" "(min-width: 60em) 25vw, 50vw")) }}
+        <h3>{{ .Params.cardTitle | default .Title }}</h3>
+      </a>
+      <p>{{ .Params.card }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section id="gallery" class="wrap">
+  <h2>From the workshop</h2>
+  <ul class="projects">
+    {{ range first 3 (where site.RegularPages "Section" "work").ByWeight }}
+    <li><a href="{{ .RelPermalink }}">
+      {{ $project := . }}
+      {{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ partial "img.html" (dict "res" . "alt" $project.Title "sizes" "(min-width: 60em) 33vw, 100vw") }}{{ end }}
+      <h3>{{ .Title }}</h3>
+    </a></li>
+    {{ end }}
+  </ul>
+  <a href="{{ "work/" | relURL }}">See all projects</a>
+</section>
+
+<section class="review">
+  <figure class="wrap">
+    <blockquote><p>{{ $p.review.text }}</p></blockquote>
+    <figcaption>{{ $p.review.author }}, Facebook review</figcaption>
+    <p><a href="{{ $p.reviews }}">Read more Facebook reviews</a></p>
+  </figure>
+</section>
+
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    {{ range $p.steps }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}
+  </ol>
+</section>
+
+<section id="quote" class="quote wrap">{{ partial "quote-form.html" (dict "heading" "Get a quote") }}</section>
+{{ end }}

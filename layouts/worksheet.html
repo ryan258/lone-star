@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{ $css := resources.Get "css/worksheet.css" | minify }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<article class="sheet">
+  <header>
+    <p class="stamp">Lone Star Rustic Designs &nbsp; / &nbsp; Springdale, AR</p>
+    <h1>{{ .Title }}</h1>
+    <p>Stand on the side where the door will slide. Record the opening as it is, in inches. Leave any uncertain measurements blank. Jeff can use these notes for a quote.</p>
+    <p class="screen">Print one copy per opening with <kbd>⌘ P</kbd> or <kbd>Ctrl P</kbd>. On a phone, use Print in the browser menu or take a screenshot for reference.</p>
+  </header>
+  <p class="blank">Room</p>
+  <div class="survey">
+    <figure>
+      <svg viewBox="0 0 380 300" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">Doorway viewed from the sliding side</title>
+        <desc id="diagram-desc">A and B measure inside the opening. C and D start outside the trim and extend to the nearest obstruction. E is above the trim.</desc>
+        <defs>
+          <marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto-start-reverse"><path fill="#8e2a1f" d="M0 0L8 4L0 8Z"/></marker>
+        </defs>
+        <g stroke="#2a1e17" stroke-width="2" fill="none">
+          <path d="M12 16H368M12 276H368M18 16V276M362 16V276"/>
+          <path fill="#e3d5bf" d="M110 276V80H270V276H256V94H124V276Z"/>
+          <path d="M110 80L124 94M270 80L256 94M18 264H110M270 264H362"/>
+        </g>
+        <g stroke="#8e2a1f" stroke-width="2" marker-start="url(#tip)" marker-end="url(#tip)">
+          <path d="M127 168H253"/><path d="M154 97V273"/>
+          <path d="M21 207H107"/><path d="M273 207H359"/><path d="M190 19V77"/>
+        </g>
+        <g fill="#8e2a1f" font-size="20" font-weight="bold" text-anchor="middle">
+          <text x="191" y="158">A</text><text x="171" y="224">B</text>
+          <text x="64" y="197">C</text><text x="316" y="197">D</text><text x="207" y="55">E</text>
+        </g>
+      </svg>
+      <figcaption>Shaded wood shows the trim. Without trim, use the edge of the opening.</figcaption>
+    </figure>
+    <div>
+      <h2>Measurements in inches</h2>
+      {{ range slice "A · Inside width" "B · Floor to top of opening" "C · Clear wall on left" "D · Clear wall on right" "E · Above top trim" }}
+        <p class="blank">{{ . }}</p>
+      {{ end }}
+    </div>
+  </div>
+  <h2>What’s in the way?</h2>
+  <p>For C and D, stop at the first corner, cabinet or other obstacle. For E, stop at the ceiling or the first obstruction above the trim. Note switches, outlets and anything that sticks out.</p>
+  <p class="blank">Obstacles</p>
+  <p class="blank">Single or double · Slide left, right or both</p>
+  <p class="blank">Style, stain or favorite project</p>
+  <footer>
+    <h2>Send Jeff the short version</h2>
+    <p>“I’m in ___ and my opening is ___ inches wide by ___ inches high. I have ___ inches on the left and ___ on the right. I’d like ___.”</p>
+    <p>Include a straight-on photo showing both sides and the space above the opening. These are quote notes only. Confirm final door and hardware dimensions before ordering.</p>
+    <a href="{{ site.Params.messenger }}">Message Jeff<span class="print-address"> · {{ site.Params.messenger }}</span></a>
+    <a class="screen" href="{{ "quote/" | relURL }}">All quote options</a>
+  </footer>
+</article>
+{{ end }}

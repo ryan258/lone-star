@@ -1,0 +1,17 @@
+<div class="comparison">
+  {{ range index .Page.Params (.Get 0) }}
+    {{ $photo := .photo }}
+    {{ $r := resources.Get $photo }}
+    {{ if not $r }}
+      {{ range where site.RegularPages "Section" "work" }}
+        {{ with .Resources.GetMatch $photo }}{{ $r = . }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if not $r }}{{ $r = resources.Get (printf "img/gallery/%s" $photo) }}{{ end }}
+    {{ if not $r }}{{ errorf "Missing comparison photo %s" $photo }}{{ end }}
+    <figure>
+      {{ partial "img.html" (dict "res" $r "alt" .alt "sizes" "(min-width: 48em) 33vw, 100vw" "link" true) }}
+      <figcaption><h3>{{ .name }}</h3>{{ .note }}</figcaption>
+    </figure>
+  {{ end }}
+</div>
