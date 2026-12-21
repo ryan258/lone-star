@@ -20,7 +20,7 @@ hugo --minify        # Production build to public/ (hides Jeff placeholders)
 
 | URL | Source | Purpose |
 |-----|--------|---------|
-| `/` | `layouts/home.html` | Hero, 4 product cards, top 3 workshop projects, Facebook review, 4 steps, quote form |
+| `/` | `layouts/home.html` | Hero, 2 workshop photos (feature + hardware detail), 3 other products, Facebook review, 4 steps, Messenger call to action |
 | `/barn-doors/` | `content/barn-doors.md` | Money page: styles, stains, sizing links, pricing factors, FAQ, `Service` JSON-LD, quote form |
 | `/signs/` | `content/signs.md` | State cutouts, HOME/LOVE signs, ordering notes |
 | `/pet-silhouettes/` | `content/pet-silhouettes.md` | Custom pet profiles on wood slabs |
@@ -42,7 +42,7 @@ Business copy, contact details, service area, review text, process steps, and th
 - `baseURL`: set to the production domain before launch (`og:image`, canonical URLs, `_next`, and `sitemap.xml` depend on it).
 - `phone` / `email`: leave empty to hide `tel:`, `sms:`, and `mailto:` links.
 - `formAction`: Formspree (or compatible) POST endpoint. When empty, the `<form>` is hidden, the build warns, and Messenger/contact links are shown instead.
-- Navigation: `main` and `footer` menus are declared in page front matter. Mobile navigation uses a native `<details>` menu with zero JavaScript.
+- Navigation: the `main` menu is declared in page front matter; `hugo.toml` adds the "Other work" parent that signs, pets and crosses join with `parent = "other"`. The dropdown and mobile menu are native `<details>`, with zero JavaScript. The footer repeats the main menu, flattened.
 
 ## Content and photos
 
