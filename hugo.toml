@@ -1,0 +1,40 @@
+# ponytail: placeholder domain; check.sh warns until it's real (og:image + sitemap need it).
+baseURL = "https://example.com/"
+locale = "en-us"
+title = "Lone Star Rustic Designs"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+description = "Custom sliding barn doors, state signs, pet silhouettes and wood-burned crosses, handmade by Jeff in Springdale, Arkansas. Serving all of Northwest Arkansas."
+city = "Springdale"
+region = "AR"
+area = ["Springdale", "Rogers", "Bentonville", "Fayetteville", "Lowell", "Siloam Springs"]
+phone = ""       # e.g. "479-555-0100". Empty hides the call/text buttons.
+email = ""       # Empty hides the email link.
+facebook = "https://www.facebook.com/LSRUSTICDESIGNS/"
+reviews = "https://www.facebook.com/LSRUSTICDESIGNS/reviews"
+messenger = "https://m.me/LSRUSTICDESIGNS"
+# Form endpoint, e.g. "https://formspree.io/f/abcd1234". Empty hides the form (build warns).
+formAction = ""
+
+[params.review]
+text = "Jeff built two large barn doors for us. They are quality, heavy duty doors, and I thought were pretty reasonably priced as well. I would recommend Jeff."
+author = "Tyler Gray"
+rating = "90% of reviewers recommend Lone Star Rustic Designs on Facebook"
+
+[[params.steps]]
+title = "Send a quote request"
+text = "Tell Jeff what you want. For a door, include the opening's width and height."
+
+[[params.steps]]
+title = "Pick the style and stain"
+text = "Jeff talks through brace style, stain and size with you, then gives you a price."
+
+[[params.steps]]
+title = "Jeff builds it"
+text = "Every piece is cut, assembled and finished by hand in Springdale."
+
+[[params.steps]]
+title = "Pick it up"
+text = "Collect it in Springdale, or ask about delivery around Northwest Arkansas."
