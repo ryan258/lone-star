@@ -2,7 +2,7 @@
 title = "Wood-burned crosses"
 description = "Rustic wood crosses built, sanded, torch-burned and sealed with spar urethane, or stained instead. Handmade by Lone Star Rustic Designs in Springdale, AR."
 lede = "Built from stacked boards, sanded, torched and sealed with spar urethane. Handmade in Northwest Arkansas."
-image = "img/products/crosses.jpg"
+image = "img/products/crosses.webp"
 imageAlt = "Torch-burned wooden cross with an open center, on a concrete floor"
 cardTitle = "Wood-burned crosses"
 card = "Built, sanded, torched and sealed with spar urethane. Can be stained instead of burned."

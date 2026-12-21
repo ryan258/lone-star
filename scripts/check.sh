@@ -19,7 +19,7 @@ grep -q 'og:title' "$f" || fail "no Open Graph tags"
 if ! grep -Eq '^phone *= *"[^"]+"' hugo.toml; then
   grep -Eq 'href="?(tel|sms):("|>| )' "$f" && fail "empty tel/sms link"
 fi
-if [ -f assets/img/hero.jpg ]; then grep -q 'og:image' "$f" || fail "no og:image"; fi
+if [ -f assets/img/hero.webp ]; then grep -q 'og:image' "$f" || fail "no og:image"; fi
 
 # 2. Every image has alt text and nothing ships wider than 1600px.
 html=$(find "$out/a" -name '*.html')

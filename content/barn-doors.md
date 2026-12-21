@@ -2,7 +2,7 @@
 title = "Custom barn doors in Northwest Arkansas"
 description = "Solid wood sliding barn doors built to fit your opening by Jeff at Lone Star Rustic Designs in Springdale, AR. X-brace, arched and plank styles, stained to match."
 lede = "Solid wood sliding doors built to fit your opening, in the brace style and stain you pick. Every one is cut, assembled and finished by hand in Springdale."
-image = "img/products/doors.jpg"
+image = "img/products/doors.webp"
 imageAlt = "Two stained X-brace barn doors standing side by side"
 cardTitle = "Sliding barn doors"
 card = "Single or double, X-brace, arched or plank, stained dark or left natural. Built to fit your opening."

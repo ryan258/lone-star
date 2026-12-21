@@ -2,7 +2,7 @@
 title = "Pet silhouettes on rustic wood"
 description = "Your dog or cat's profile painted on a rustic wood slab, in several sizes. Handmade by Lone Star Rustic Designs in Springdale, AR."
 lede = "Your dog or cat's profile painted on a rustic wood slab. Several sizes, each one made to order."
-image = "img/products/pets.jpg"
+image = "img/products/pets.webp"
 imageAlt = "Four dog silhouettes in stained wood against white-painted boards"
 cardTitle = "Pet silhouettes"
 card = "Your dog or cat painted on a rustic wood slab. Several sizes."

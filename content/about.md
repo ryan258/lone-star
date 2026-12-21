@@ -2,7 +2,7 @@
 title = "About Jeff and the shop"
 description = "Lone Star Rustic Designs is Jeff's woodshop in Springdale, Arkansas, building custom barn doors, state signs, pet silhouettes and wood-burned crosses by hand."
 lede = "Lone Star Rustic Designs is Jeff's woodshop in Springdale, Arkansas. He builds barn doors and rustic décor by hand, one piece at a time."
-image = "img/about.jpg"
+image = "img/about.webp"
 imageAlt = "Orbital sander resting on a pine barn door during assembly in the shop"
 [menus.main]
 name = "About"

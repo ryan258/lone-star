@@ -2,7 +2,7 @@
 title = "Rustic state and HOME signs"
 description = "Arkansas, Texas and Oklahoma state cutouts and HOME and LOVE signs on stained wood, handmade by Lone Star Rustic Designs in Springdale, AR."
 lede = "State cutouts and HOME and LOVE signs on stained boards, cut and finished by hand in Springdale."
-image = "img/products/signs.jpg"
+image = "img/products/signs.webp"
 imageAlt = "Stained wood cutouts of Arkansas, Texas and Oklahoma laid out on a table"
 cardTitle = "State signs"
 card = "Arkansas, Texas and Oklahoma cutouts, plus HOME and LOVE signs on stained boards."
