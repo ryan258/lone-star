@@ -52,6 +52,10 @@ Business copy, contact details, service area, review text, process steps, and th
 - **Missing facts from Jeff**: wrap unknowns in `{{< jeff "what's missing" >}}`. Placeholders render as yellow callouts in `hugo server`, emit nothing in production builds, and print build warnings counted by `scripts/check.sh`.
 - **Customer stories**: see [`docs/customer-stories.md`](docs/customer-stories.md) for the approval-gated `[story]` front matter block.
 
+## Staging on GitHub Pages
+
+Pushes to `main` deploy a staging preview via [`.github/workflows/pages.yml`](.github/workflows/pages.yml) to `https://ryan258.github.io/lone-star/`. The workflow builds with `HUGO_PARAMS_STAGING=true`, which adds `noindex` to all pages and serves `Disallow: /` in `robots.txt`, while leaving `hugo.toml` ready for production. Root-relative Markdown links are prefixed automatically for subpath hosting by [`layouts/_markup/render-link.html`](layouts/_markup/render-link.html).
+
 ## Pre-launch checklist
 
 - Set real `baseURL`, `phone` (and `email` if wanted), and `formAction` in `hugo.toml`.

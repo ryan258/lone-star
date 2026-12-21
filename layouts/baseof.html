@@ -38,7 +38,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
-{{ if .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
+{{ if or .Params.noindex $p.staging }}<meta name="robots" content="noindex">{{ end }}
 {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <meta name="theme-color" content="#2a1e17">
@@ -57,7 +57,7 @@
 <a class="skip btn" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="mark" href="{{ "/" | relURL }}">Lone Star <span>Rustic Designs</span></a>
+  <a class="mark" href="{{ site.Home.RelPermalink }}">Lone Star <span>Rustic Designs</span></a>
   <ul class="nav-wide">
     {{ range site.Menus.main }}<li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a></li>{{ end }}
   </ul>

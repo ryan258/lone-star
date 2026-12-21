@@ -83,5 +83,17 @@ cp scripts/fixtures/sideways-120x60-exif6.jpg "$src/content/work/pine/zz-sideway
 r=$(ls "$out"/c/work/pine/zz-sideways_*.webp | head -1)
 [ "$(sips -g pixelHeight "$r" | awk '/pixelHeight/{print $2}')" -gt 60 ] || fail "EXIF orientation ignored (photo comes out sideways)"
 
+# 5. Subpath staging build: noindex, Disallow robots, prose and nav links keep the prefix.
+HUGO_PARAMS_STAGING=true hugo --minify --quiet --baseURL https://ryan258.github.io/lone-star/ -d "$out/d" || fail "staging subpath build"
+grep -q 'Disallow: /' "$out/d/robots.txt" || fail "staging robots.txt should disallow indexing"
+grep -q 'Sitemap:' "$out/d/robots.txt" && fail "staging robots.txt should omit Sitemap"
+grep -Eq 'name="?robots"?[^>]*noindex' "$out/d/index.html" || fail "staging home missing noindex"
+grep -Eq 'href="?/lone-star/door-guide/' "$out/d/barn-doors/index.html" || fail "staging prose link lost subpath prefix"
+grep -Eq 'href="?/lone-star/"?' "$out/d/thanks/index.html" || fail "staging home prose link lost subpath prefix"
+grep -q '"@type":"Service"' "$out/d/barn-doors/index.html" || fail "staging barn-doors missing Service JSON-LD"
+if grep -ohE 'href="?/[^ >"]*' $(find "$out/d" -name '*.html') | grep -vE '^href="?/lone-star/' | head -1 | grep -q .; then
+  fail "unprefixed root-relative link in staging build"
+fi
+
 grep -q 'example\.com' hugo.toml && echo "WARN: baseURL is a placeholder; set the real domain before deploy (og:image, sitemap)."
 echo "OK"
