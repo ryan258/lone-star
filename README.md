@@ -46,8 +46,8 @@ Business copy, contact details, service area, review text, process steps, and th
 
 ## Content and photos
 
-- **Hero and product photos**: `assets/img/hero.jpg`, `assets/img/about.jpg`, and `assets/img/products/{doors,signs,pets,crosses}.jpg`.
-- **Portfolio projects**: add a folder under `content/work/<slug>/` with an `index.md` and photo files (`*.{jpg,jpeg,png,webp}`). Photo filenames become captions and alt text (e.g., `dark-arched-double-barn-doors.jpg`). The first matching photo is used as the card cover and `og:image`.
+- **Hero and product photos**: `assets/img/hero.webp`, `assets/img/about.webp`, and `assets/img/products/{doors,signs,pets,crosses}.webp` (all converted to web-optimized WebP, capped at 1600px wide, metadata stripped).
+- **Portfolio projects**: add a folder under `content/work/<slug>/` with an `index.md` and photo files (`*.{jpg,jpeg,png,webp}`). Photo filenames become captions and alt text (e.g., `dark-arched-double-barn-doors.webp`). The first matching photo is used as the card cover and `og:image` (rendered as `1200x630` JPEG for social crawler compatibility).
 - **Image processing**: [`layouts/_partials/img.html`](layouts/_partials/img.html) applies `images.AutoOrient` (handles sideways phone EXIF photos) and emits responsive WebP `srcset` widths up to `1600px`.
 - **Missing facts from Jeff**: wrap unknowns in `{{< jeff "what's missing" >}}`. Placeholders render as yellow callouts in `hugo server`, emit nothing in production builds, and print build warnings counted by `scripts/check.sh`.
 - **Customer stories**: see [`docs/customer-stories.md`](docs/customer-stories.md) for the approval-gated `[story]` front matter block.

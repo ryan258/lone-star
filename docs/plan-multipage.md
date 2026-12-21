@@ -64,7 +64,7 @@
 
 - [x] **Step 1: Add to check.sh**: `/work/` lists projects; each project page has ≥ 1 `<img`; a temp copy with `.DS_Store` + `notes.txt` in a project folder still builds; `scripts/check-guide.sh` checks `/door-guide/`, `/doorway-worksheet/`, and `Service` JSON-LD on `/barn-doors/`.
 - [x] **Step 2: Run** → FAIL.
-- [x] **Step 3: Build** 5 projects (`split-x`, `arched-rails`, `pine`, `state-signs`, `deer`) titled by what the photo shows, plus `/door-guide/` and `/doorway-worksheet/`. Note: `assets/img/gallery/` still holds copies of the 9 project photos and `about.jpg` (cleanup tracked in `ROADMAP.md`).
+- [x] **Step 3: Build** 5 projects (`split-x`, `arched-rails`, `pine`, `state-signs`, `deer`) titled by what the photo shows, plus `/door-guide/` and `/doorway-worksheet/`. Duplicate `assets/img/gallery/` copies have been removed, all 15 source photos converted to optimized `.webp`, and styling refreshed to aged brass / lime wash / system old-style serif.
 - [x] **Step 4: Run** `sh scripts/check.sh` → PASS.
 
 ### Task 4: Visual and Lighthouse check

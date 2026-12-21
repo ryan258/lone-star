@@ -10,9 +10,9 @@ the personal-tool default, but it still has no accounts, CMS, npm or client JS.
 - Copy, phone, email, form endpoint, service area, review, steps: `hugo.toml` `[params]`
 - Pages: `content/` (`barn-doors`, `signs`, `pet-silhouettes`, `crosses`, `door-guide`,
   `measure`, `doorway-worksheet`, `about`, `quote`, `thanks`) and `content/work/<slug>/`
-- Photos: `assets/img/hero.jpg`, `assets/img/about.jpg`,
-  `assets/img/products/{doors,signs,pets,crosses}.jpg`, and `content/work/<slug>/*.jpg`.
-  Project photo file names become captions and alt text: `dark-arched-double-barn-doors.jpg`.
+- Photos: `assets/img/hero.webp`, `assets/img/about.webp`,
+  `assets/img/products/{doors,signs,pets,crosses}.webp`, and `content/work/<slug>/*.webp`.
+  Project photo file names become captions and alt text: `dark-arched-double-barn-doors.webp`.
 - Missing Jeff facts: `{{< jeff "what's missing" >}}` (visible in `hugo server`, hidden in
   production, counted as build warnings by `scripts/check.sh`).
 - Before launch: set `baseURL`, `phone`, `formAction` (Formspree or similar) and resolve

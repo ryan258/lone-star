@@ -46,12 +46,13 @@ a theme or JS dependency.
 3. A theme with built-in portfolio: faster start, but brings upkeep and its own look.
 
 ## Decided
-- Layouts: `baseof.html` (head, header, footer), `home.html`, `page.html` (all single pages and projects), `section.html` (`/work/`), `worksheet.html` (`/doorway-worksheet/`), `404.html`.
+- Layouts: `baseof.html` (head, header, footer; suppresses `canonical` and `og:url` on `404`, sets `aria-current="true"` on parent section for nested `/work/` pages), `home.html`, `page.html` (all single pages and projects), `section.html` (`/work/`), `worksheet.html` (`/doorway-worksheet/`, fingerprinted `worksheet.css`), `404.html`, `robots.txt` (with `Sitemap:`).
 - Partials: `img.html` (responsive WebP + `AutoOrient`), `quote-form.html` (used on home, `/barn-doors/`, and `/quote/`; adds `_next` → `/thanks/` and planning resource links), `project-detail.html` (bundle photo gallery and approved customer story).
 - Shortcodes: `jeff` (`{{< jeff "what's missing" >}}`), `comparison` (resolves photos for `/door-guide/`), `shop-review` (renders `params.review`).
-- Product pages carry card fields in front matter (`card`, `cardTitle`, `image`, `imageAlt`, `weight`); home cards read them.
+- Product pages carry card fields in front matter (`card`, `cardTitle`, `image`, `imageAlt`, `weight`); home cards read them. Project cards use `alt=""` on thumbnails so screen readers announce each card link title once.
+- Styling: lime wash (`#ece9e2`), espresso (`#2a1e17`), pine (`#c9a46e`), aged brass (`#7d5e27`, WCAG AA contrast), and a zero-download system old-style serif stack (`--serif`).
 - `content/work/_index.md` sets `[cascade.build] publishResources = false` so raw photo originals are not copied into `public/work/`.
-- Existing gallery photos are organized into 5 projects (`split-x`, `arched-rails`, `pine`, `state-signs`, `deer`) titled only by what the photo shows (no city or date claims).
+- Source photos live as web-optimized `.webp` files in `assets/img/` and the 5 project bundles under `content/work/` (`split-x`, `arched-rails`, `pine`, `state-signs`, `deer`), titled only by what the photo shows (no city or date claims). `og:image` stays `1200x630` JPEG for social crawler compatibility.
 
 ## Left to the builder
 Copy wording, project groupings, nav labels, measuring-guide wording (standard barn door rules).
