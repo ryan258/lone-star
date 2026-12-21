@@ -1,13 +1,16 @@
-/* Lone Star Rustic Designs. Whitewash, espresso stain, raw pine, barn red, black iron. */
+/* Lone Star Rustic Designs. Lime wash, espresso stain, raw pine, aged brass, black iron. */
 :root {
-  --wash: #f1eee8;
+  --wash: #ece9e2;
   --espresso: #2a1e17;
   --walnut: #5a3d2b;
   --pine: #c9a46e;
-  --barn: #8e2a1f;
+  --brass: #7d5e27; /* 4.9:1 on --wash, 6:1 under white text */
+  --brass-light: #e2b77a; /* buttons on espresso */
   --iron: #2f2c2a;
-  --slab: Rockwell, "Rockwell Nova", "Roboto Slab", "Museo Slab", Georgia, serif;
-  --stencil: Stencil, "Stencil Std", var(--slab);
+  /* ponytail: system old-style serif, no font download; varies by OS (Iowan on Apple, Palatino on Windows).
+     Self-host one woff2 if Android/Linux headlines look too plain. */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --stencil: Stencil, "Stencil Std", var(--serif);
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -15,26 +18,28 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--wash); color: var(--espresso); font: 1.0625rem/1.6 var(--sans); }
 img { display: block; max-width: 100%; height: auto; }
-a { color: var(--barn); }
+a { color: var(--brass); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--focus, var(--barn)); outline-offset: 2px;
+  outline: 3px solid var(--focus, var(--brass)); outline-offset: 2px;
 }
-.bar, .hero, .review, .foot { --focus: var(--pine); } /* barn red is ~1.9:1 on espresso */
-h1, h2, h3 { font-family: var(--slab); font-weight: 700; line-height: 1.15; margin: 0 0 .5em; }
-h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.bar, .hero, .review, .foot { --focus: var(--pine); } /* brass is too dark on espresso */
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0 0 .5em; }
+h3 { font-weight: 600; }
+h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
 h3 { font-size: 1.25rem; }
 section { scroll-margin-top: 4.5rem; }
-.wrap { max-width: 72rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) 1.25rem; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: clamp(4rem, 11vw, 8.5rem) 1.25rem; }
 
 /* Buttons */
 .btn {
   display: inline-block; min-height: 44px; padding: .7rem 1.25rem;
-  background: var(--barn); color: #fff; border: 2px solid var(--barn); border-radius: 3px;
+  background: var(--brass); color: #fff; border: 2px solid var(--brass); border-radius: 2px;
   font: 700 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer;
 }
-.btn:hover { background: #74211a; border-color: #74211a; }
-.btn.ghost { background: transparent; border-color: var(--wash); color: var(--wash); }
-.btn.ghost:hover { background: var(--wash); color: var(--espresso); }
+.btn:hover { background: #5f4719; border-color: #5f4719; }
+/* Secondary hero actions read as quiet links, not a second box. */
+.btn.ghost { background: none; border-color: transparent; color: var(--wash); padding-inline: .5rem; text-decoration: underline 1px var(--pine); text-underline-offset: .4em; }
+.btn.ghost:hover { background: none; border-color: transparent; color: var(--brass-light); }
 
 /* Header: wordmark echoes the stencil lettering on Jeff's shop banner. */
 .bar {
@@ -48,8 +53,7 @@ section { scroll-margin-top: 4.5rem; }
 /* Hero: a black iron rail, and two plank doors that slide open once on load. */
 .hero { position: relative; overflow: hidden; display: grid; background: var(--espresso); color: var(--wash); }
 .hero > img { width: 100%; height: clamp(16rem,78vw,29rem); object-fit: cover; object-position: 50% 44%; }
-.origin { color: #e6bf84; font: 750 clamp(.72rem,1.2vw,.85rem)/1.5 var(--sans); text-transform: uppercase; letter-spacing: .12em; }
-.origin::before { content: ""; display: block; width: 3rem; height: 3px; background: var(--pine); margin-bottom: 1.25rem; }
+.origin { color: var(--pine); font: italic 1.15rem/1.4 var(--serif); }
 .rail { /* the iron rail is its top border; overflow clips the doors once they slide away */
   position: absolute; z-index: 3; inset: 0 0 auto; height: clamp(16rem,78vw,29rem); overflow: hidden; pointer-events: none;
   border-top: 10px solid var(--iron);
@@ -57,7 +61,7 @@ section { scroll-margin-top: 4.5rem; }
 .rail::before, .rail::after { /* the two door panels hanging from the rail */
   content: ""; position: absolute; top: 0; bottom: 0; width: 50%;
   background: repeating-linear-gradient(90deg, var(--walnut) 0 3.4rem, #4a3124 3.4rem 3.55rem);
-  animation: .9s cubic-bezier(.6, 0, .25, 1) .25s both;
+  animation: 1.3s cubic-bezier(.65, 0, .2, 1) .3s both;
   will-change: transform; /* own GPU layer: without it mobile Lighthouse TBT jumps from 20ms to 1.6s */
 }
 /* Resting state is open, so the photo shows even if the animation never runs. */
@@ -69,25 +73,24 @@ section { scroll-margin-top: 4.5rem; }
   .rail::before, .rail::after { display: none; }
 }
 .hero-text { padding: 2rem max(1.25rem,6vw) 2.5rem; }
-.hero h1 { font-size: clamp(2.5rem,9vw,4.2rem); letter-spacing: -.035em; line-height: 1.03; margin: .32em 0; }
+.hero h1 { font-size: clamp(2.75rem,10vw,4.4rem); letter-spacing: -.02em; line-height: 1.02; margin: .3em 0 .45em; }
 .hero-text > p { max-width: 38ch; font-size: 1.125rem; }
 .ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; }
-.hero .btn:not(.ghost), .bar .btn { background: #e2b77a; border-color: #e2b77a; color: var(--espresso); }
+.hero .btn:not(.ghost), .bar .btn { background: var(--brass-light); border-color: var(--brass-light); color: var(--espresso); }
 .hero .btn:not(.ghost):hover, .bar .btn:hover { background: #f4d6a9; border-color: #f4d6a9; }
 @media (min-width: 60em) {
   .hero { grid-template-columns: 48% 52%; min-height: clamp(33rem,46vw,47rem); align-items: center; }
   .hero > img, .rail { position: absolute; left: 48%; width: 52%; height: 100%; top: 0; }
   .hero-text { grid-column: 1; padding: 4rem 2rem 4rem max(2rem,calc((100vw - 72rem) / 2 + 1.25rem)); }
-  .hero h1 { font-size: clamp(3.5rem,5.4vw,5.25rem); max-width: 12ch; }
+  .hero h1 { font-size: clamp(3.75rem,5.8vw,5.75rem); max-width: 11ch; }
 }
 @media (max-width: 30em) {
   .ctas .btn { padding-inline: .8rem; }
-  .origin::before { display: none; }
 }
 
 /* Keep products aligned, including the tall cross and door panels. */
 .products { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
-.products img { aspect-ratio: 4/5; object-fit: contain; width: 100%; background: #e5ded3; margin-bottom: 1rem; }
+.products img { aspect-ratio: 3/4; object-fit: cover; width: 100%; margin-bottom: 1.1rem; }
 .products p { margin: 0; max-width: 45ch; }
 @media (min-width: 60em) { .products { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 
@@ -99,15 +102,15 @@ section { scroll-margin-top: 4.5rem; }
 /* Review */
 .review { background: var(--espresso); color: var(--wash); }
 .review figure { margin: 0 auto; max-width: 52rem; text-align: center; }
-.review blockquote { margin: 0; font: 400 clamp(1.4rem, 3.5vw, 2.1rem)/1.35 var(--slab); }
+.review blockquote { margin: 0; font: 400 clamp(1.5rem, 3.6vw, 2.35rem)/1.35 var(--serif); }
 .review blockquote::before { content: "★"; display: block; color: var(--pine); font-size: 1.5rem; margin-bottom: 1rem; }
-.review figcaption { margin-top: 1.25rem; color: var(--pine); font-weight: 700; }
+.review figcaption { margin-top: 1.5rem; color: var(--pine); font-weight: 600; }
 .review a { color: var(--wash); }
 
 /* Steps: a real sequence, so numbered. */
 .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 2rem; }
-.steps li { counter-increment: step; border-top: 3px solid var(--pine); padding-top: 1rem; }
-.steps li::before { content: counter(step); font: 700 2.5rem/1 var(--slab); color: var(--walnut); display: block; margin-bottom: .5rem; }
+.steps li { counter-increment: step; border-top: 1px solid var(--brass); padding-top: 1.25rem; }
+.steps li::before { content: counter(step); font: 400 3rem/1 var(--serif); color: var(--brass); display: block; margin-bottom: .75rem; }
 .steps p { margin: 0; }
 @media (min-width: 48em) { .steps { grid-template-columns: repeat(4, 1fr); } }
 
@@ -117,16 +120,16 @@ section { scroll-margin-top: 4.5rem; }
 .quote-intro p { max-width: 40ch; }
 .reach { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .reach a {
-  display: inline-block; min-height: 44px; padding: .65rem 1.1rem; border: 2px solid var(--walnut); border-radius: 3px;
+  display: inline-block; min-height: 44px; padding: .65rem 1.1rem; border: 2px solid var(--walnut); border-radius: 2px;
   color: var(--espresso); font-weight: 700; text-decoration: none;
 }
 .reach a:hover { background: var(--walnut); color: var(--wash); }
-form { display: grid; gap: .35rem; background: #fff; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #d9d1c4; border-top: 6px solid var(--walnut); }
+form { display: grid; gap: .35rem; background: #fff; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9d1c4; border-top: 2px solid var(--brass); }
 label { font-weight: 700; margin-top: .75rem; }
 label small { font-weight: 400; color: #6b5a4d; }
 input, select, textarea {
   font: inherit; color: inherit; width: 100%; min-height: 44px; padding: .55rem .7rem;
-  border: 1px solid #a8998a; border-radius: 3px; background: var(--wash);
+  border: 1px solid #a8998a; border-radius: 2px; background: var(--wash);
 }
 form .btn { margin-top: 1.25rem; justify-self: start; }
 .hp { display: none; }
@@ -145,7 +148,7 @@ form .btn { margin-top: 1.25rem; justify-self: start; }
 .nav-wide + .btn { margin-left: 0; }
 .nav-menu summary {
   list-style: none; cursor: pointer; min-height: 44px; padding: .6rem .8rem;
-  border: 2px solid var(--pine); border-radius: 3px; color: var(--wash); font-weight: 700;
+  border: 1px solid var(--pine); border-radius: 2px; color: var(--wash); font-weight: 700;
 }
 .nav-menu summary::-webkit-details-marker { display: none; }
 .nav-menu ul {
@@ -163,13 +166,13 @@ form .btn { margin-top: 1.25rem; justify-self: start; }
   display: grid; gap: 2rem; align-items: center; max-width: 72rem; margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 1rem;
 }
-.page-head h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); max-width: 18ch; }
+.page-head h1 { font-size: clamp(2.4rem, 5.5vw, 3.75rem); max-width: 18ch; }
 .lede { font-size: 1.2rem; max-width: 40ch; }
-.page-head img { width: 100%; max-height: 30rem; object-fit: contain; background: #e5ded3; }
+.page-head img { width: auto; max-height: 32rem; margin-inline: auto; }
 @media (min-width: 60em) { .page-head.has-img { grid-template-columns: 1fr 1fr; } }
 .prose { padding-top: 1.5rem; }
 .prose > * { max-width: 44rem; }
-.prose h2 { margin-top: 2.5rem; }
+.prose h2 { margin-top: 3.5rem; }
 .prose li { margin: .35rem 0; }
 .prose table { border-collapse: collapse; width: 100%; }
 .prose th, .prose td { text-align: left; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid #d9d1c4; }
@@ -181,7 +184,7 @@ p:empty { display: none; }
 .projects a { display: block; color: inherit; text-decoration: none; }
 .projects img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: .75rem; border-radius: 2px; }
 .projects h2, .projects h3 { font-size: 1.2rem; }
-.projects a:hover h2, .projects a:hover h3 { color: var(--barn); }
+.projects a:hover h2, .projects a:hover h3 { color: var(--brass); }
 
 /* Footer links */
 .foot-links { list-style: none; padding: 0; margin: 1rem auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; max-width: 48rem; }
@@ -190,7 +193,7 @@ p:empty { display: none; }
 /* Door comparisons retain the full silhouette of each pair. */
 .prose .comparison { max-width: none; display: grid; gap: 2rem 1.25rem; }
 .comparison figure { margin: 0; }
-.comparison img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #e5ded3; }
+.comparison img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .comparison h3 { margin-top: 1rem; color: var(--walnut); }
 @media (min-width: 48em) { .comparison { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .skip { position: fixed; top: .5rem; left: .5rem; z-index: 20; transform: translateY(-150%); }
@@ -207,14 +210,14 @@ html { scroll-padding-top: 5rem; }
 }
 .project-photos { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,26rem),1fr)); padding-block: 1.5rem; }
 .project-photos figure { margin: 0; }
-.project-photos img { width: 100%; max-height: 78vh; object-fit: contain; background: #e5ded3; }
+.project-photos img { width: auto; max-height: 78vh; }
 .project-photos figcaption { margin-top: .55rem; color: var(--walnut); font-size: .95rem; }
 .prose:has(+ .project-photos) { padding-bottom: 0; }
 .project-next { padding-block: 2.5rem; }
 .products a { color: inherit; text-decoration: none; }
-.products a:hover h3 { color: var(--barn); }
-.shop-review { margin: 1.5rem 0; padding: 1.5rem; background: #fffaf2; border-left: .25rem solid var(--pine); }
-.shop-review blockquote { margin: 0 0 1rem; font: 1.4rem/1.45 var(--slab); }
+.products a:hover h3 { color: var(--brass); }
+.shop-review { margin: 2rem 0; padding: 1.75rem; background: #fffaf2; border-left: 2px solid var(--brass); }
+.shop-review blockquote { margin: 0 0 1rem; font: 1.5rem/1.45 var(--serif); }
 .prose { line-height: 1.75; }
 .prose h3 { margin-top: 1.6rem; }
 h1, h2, h3 { text-wrap: balance; }
@@ -239,23 +242,20 @@ a { text-underline-offset: .2em; }
 .page-head:not(.has-img) { padding-bottom: 1.5rem; }
 .page-head:not(.has-img) h1 { max-width: 24ch; }
 .page-head:not(.has-img) .lede { max-width: 58ch; }
-.page-head h1, .wrap h2 { letter-spacing: -.025em; }
+.page-head h1, .wrap h2 { letter-spacing: -.015em; }
 .prose > :first-child { margin-top: 0; }
-.prose > h2 { border-top: 1px solid #cfbda8; padding-top: 1.1rem; }
 .prose table { background: #fffaf2; }
 .prose th, .prose td { padding: .65rem; }
 .prose th { background: var(--espresso); color: var(--wash); }
 @media (max-width: 28em) { .prose table { font-size: .92rem; } .prose th,.prose td { padding: .45rem; } }
 .back { display: inline-block; min-height: 44px; font-weight: 650; }
-.products h3::after, .projects :is(h2,h3)::after, .resources a::after { content: " →"; color: var(--barn); }
-#gallery { border-top: 1px solid #cfbda8; padding-top: 2.5rem; }
 #gallery .projects { margin-top: 0; }
 .quote { padding-block: 2rem 4rem; }
 .quote-intro, .planning { min-width: 0; }
-.planning { background: #fffaf2; padding: clamp(1.25rem,3vw,2rem); border-top: .25rem solid var(--pine); }
+.planning { background: #fffaf2; padding: clamp(1.25rem,3vw,2.5rem); border-top: 2px solid var(--brass); }
 .planning h2 { font-size: 1.55rem; }
-.resources a { display: block; padding: .65rem 0; font-weight: 650; border-top: 1px solid #dbcdbb; }
-.reach a { background: var(--barn); color: white; border-color: var(--barn); overflow-wrap: anywhere; }
+.resources a { display: block; padding: .75rem 0; font-weight: 600; border-top: 1px solid #dbcdbb; }
+.reach a { background: var(--brass); color: white; border-color: var(--brass); overflow-wrap: anywhere; }
 .service-area { font-size: .96rem; color: var(--walnut); }
 form { min-width: 0; grid-template-columns: minmax(0,1fr); }
 input, select, textarea { min-width: 0; border-color: #827263; }
