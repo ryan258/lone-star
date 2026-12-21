@@ -17,24 +17,16 @@ reviews = "https://www.facebook.com/LSRUSTICDESIGNS/reviews"
 messenger = "https://m.me/LSRUSTICDESIGNS"
 # Form endpoint, e.g. "https://formspree.io/f/abcd1234". Empty hides the form (build warns).
 formAction = ""
+steps = ["Request a quote", "Choose a style and stain", "Jeff builds it", "Arrange pickup or ask about delivery"]
 
 [params.review]
 text = "Jeff built two large barn doors for us. They are quality, heavy duty doors, and I thought were pretty reasonably priced as well. I would recommend Jeff."
+short = "Jeff built two large barn doors for us. They are quality, heavy duty doors."  # home page band
 author = "Tyler Gray"
 rating = "90% of reviewers recommend Lone Star Rustic Designs on Facebook"
 
-[[params.steps]]
-title = "Send a quote request"
-text = "Tell Jeff what you want. For a door, include the opening's width and height."
-
-[[params.steps]]
-title = "Pick the style and stain"
-text = "Jeff talks through brace style, stain and size with you, then gives you a price."
-
-[[params.steps]]
-title = "Jeff builds it"
-text = "Every piece is cut, assembled and finished by hand in Springdale."
-
-[[params.steps]]
-title = "Pick it up"
-text = "Collect it in Springdale, or ask about delivery around Northwest Arkansas."
+# "Other work" groups the smaller products in the nav; signs, pets and crosses set parent = "other".
+[[menus.main]]
+name = "Other work"
+identifier = "other"
+weight = 20

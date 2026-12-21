@@ -2,7 +2,6 @@
 title = "Barn door styles & finishes"
 description = "Compare double-X, split X and arched barn doors from Jeff’s Springdale workshop. See pale pine, warm brown and dark finishes in real rooms."
 lede = "Start with the lines you like. Then choose how much of the grain you want to see. Open any photo for a closer look."
-menus = "footer"
 weight = 35
 
 [[styles]]

@@ -5,10 +5,10 @@ lede = "State cutouts and HOME and LOVE signs on stained boards, cut and finishe
 image = "img/products/signs.webp"
 imageAlt = "Stained wood cutouts of Arkansas, Texas and Oklahoma laid out on a table"
 cardTitle = "State signs"
-card = "Arkansas, Texas and Oklahoma cutouts, plus HOME and LOVE signs on stained boards."
 weight = 20
 [menus.main]
 name = "Signs"
+parent = "other"
 weight = 20
 +++
 

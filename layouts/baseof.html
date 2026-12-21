@@ -41,7 +41,7 @@
 {{ if or .Params.noindex $p.staging }}<meta name="robots" content="noindex">{{ end }}
 {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<meta name="theme-color" content="#2a1e17">
+<meta name="theme-color" content="#1c2b21">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $title }}">
@@ -59,13 +59,19 @@
 <header class="bar">
   <a class="mark" href="{{ site.Home.RelPermalink }}">Lone Star <span>Rustic Designs</span></a>
   <ul class="nav-wide">
-    {{ range site.Menus.main }}<li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a></li>{{ end }}
+    {{ range site.Menus.main }}
+    {{ if .HasChildren }}
+    <li><details class="drop"><summary{{ if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</summary>
+      <ul>{{ range .Children }}<li>{{ template "nav-link" (dict "page" $ "e" .) }}</li>{{ end }}</ul>
+    </details></li>
+    {{ else }}<li>{{ template "nav-link" (dict "page" $ "e" .) }}</li>{{ end }}
+    {{ end }}
   </ul>
   <a class="btn" href="{{ "quote/" | relURL }}">Get a quote</a>
   <details class="nav-menu">
     <summary>Menu</summary>
     <ul>
-      {{ range site.Menus.main }}<li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a></li>{{ end }}
+      {{ range site.Menus.main }}{{ range cond .HasChildren .Children (slice .) }}<li>{{ template "nav-link" (dict "page" $ "e" .) }}</li>{{ end }}{{ end }}
     </ul>
   </details>
 </header>
@@ -75,16 +81,13 @@
 </main>
 
 <footer class="foot">
-  <p class="mark">Lone Star <span>Rustic Designs</span></p>
-  <p>Handmade in {{ $p.city }}, Arkansas, for homes across Northwest Arkansas.</p>
+  <div class="foot-brand"><p class="mark">Lone Star <span>Rustic Designs</span></p></div>
+  <p>{{ $p.city }}, Arkansas.</p>
   <ul class="foot-links">
-    {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
-    {{ range site.Menus.footer }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
-    <li><a href="{{ "quote/" | relURL }}">Get a quote</a></li>
-    <li><a href="{{ $p.facebook }}">Facebook</a></li>
+    {{ range site.Menus.main }}{{ range cond .HasChildren .Children (slice .) }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}{{ end }}
   </ul>
-  <p>&copy; {{ now.Year }} {{ site.Title }}</p>
 </footer>
 
 </body>
 </html>
+{{ define "nav-link" }}<a href="{{ .e.URL }}"{{ if .page.IsMenuCurrent "main" .e }} aria-current="page"{{ else if .page.HasMenuCurrent "main" .e }} aria-current="true"{{ end }}>{{ .e.Name }}</a>{{ end }}

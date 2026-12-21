@@ -5,10 +5,10 @@ lede = "Your dog or cat's profile painted on a rustic wood slab. Several sizes, 
 image = "img/products/pets.webp"
 imageAlt = "Four dog silhouettes in stained wood against white-painted boards"
 cardTitle = "Pet silhouettes"
-card = "Your dog or cat painted on a rustic wood slab. Several sizes."
 weight = 30
 [menus.main]
 name = "Pet silhouettes"
+parent = "other"
 weight = 30
 +++
 

@@ -2,9 +2,6 @@
 title = "How to measure for a barn door"
 description = "Five measurements tell you what size sliding barn door and rail an opening needs. A plain guide with size examples, from Lone Star Rustic Designs in Springdale, AR."
 lede = "Five measurements tell Jeff what size door and rail your opening needs. It takes a tape measure and about five minutes."
-[menus.footer]
-name = "How to measure"
-weight = 10
 +++
 
 The letters match the [printable worksheet](/doorway-worksheet/), so you can write each number down as you go. Measure in inches, from the side of the wall the door will slide on.

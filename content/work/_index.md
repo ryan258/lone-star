@@ -4,7 +4,4 @@ description = "Explore finished sliding barn doors, pine panels, state signs and
 lede = "Look closely at the joints, grain and hardware. Open a project to see the full photographs."
 [cascade.build]
 publishResources = false
-[menus.main]
-name = "Work"
-weight = 50
 +++

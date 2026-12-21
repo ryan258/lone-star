@@ -5,10 +5,10 @@ lede = "Built from stacked boards, sanded, torched and sealed with spar urethane
 image = "img/products/crosses.webp"
 imageAlt = "Torch-burned wooden cross with an open center, on a concrete floor"
 cardTitle = "Wood-burned crosses"
-card = "Built, sanded, torched and sealed with spar urethane. Can be stained instead of burned."
 weight = 40
 [menus.main]
 name = "Crosses"
+parent = "other"
 weight = 40
 +++
 
