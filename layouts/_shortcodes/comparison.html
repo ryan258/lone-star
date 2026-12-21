@@ -7,7 +7,6 @@
         {{ with .Resources.GetMatch $photo }}{{ $r = . }}{{ end }}
       {{ end }}
     {{ end }}
-    {{ if not $r }}{{ $r = resources.Get (printf "img/gallery/%s" $photo) }}{{ end }}
     {{ if not $r }}{{ errorf "Missing comparison photo %s" $photo }}{{ end }}
     <figure>
       {{ partial "img.html" (dict "res" $r "alt" .alt "sizes" "(min-width: 48em) 33vw, 100vw" "link" true) }}
