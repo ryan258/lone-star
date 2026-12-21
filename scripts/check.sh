@@ -16,6 +16,11 @@ grep -q 'application/ld+json' "$f" || fail "no LocalBusiness JSON-LD"
 grep -q 'og:title' "$f" || fail "no Open Graph tags"
 [ -f "$out/a/sitemap.xml" ] || fail "no sitemap"
 [ -f "$out/a/robots.txt" ] || fail "no robots.txt"
+grep -q '^Sitemap: ' "$out/a/robots.txt" || fail "robots.txt missing Sitemap"
+grep -Eq 'og:url|rel="?canonical' "$out/a/404.html" && fail "404.html has canonical or og:url"
+grep -Eq 'href="?/work/"?[^>]*aria-current="?true' "$out/a/work/split-x/index.html" || fail "nested /work/ page missing aria-current on Work nav"
+[ "$(grep -o 'fetchpriority=' "$f" | wc -l | tr -d ' ')" = 1 ] || fail "home should have exactly one eager image"
+grep -Eq 'href="?/css/worksheet\.min\.[a-f0-9]+\.css"?[^>]*integrity=' "$out/a/doorway-worksheet/index.html" || fail "worksheet CSS not fingerprinted"
 if ! grep -Eq '^phone *= *"[^"]+"' hugo.toml; then
   grep -Eq 'href="?(tel|sms):("|>| )' "$f" && fail "empty tel/sms link"
 fi
@@ -23,11 +28,11 @@ if [ -f assets/img/hero.webp ]; then grep -q 'og:image' "$f" || fail "no og:imag
 
 # 2. Every image has alt text and nothing ships wider than 1600px.
 html=$(find "$out/a" -name '*.html')
-grep -oh '<img[^>]*>' $html | grep -v 'alt=' && fail "img without alt"
-for i in $(find "$out/a" -name '*.webp' -o -name '*.jpg' -o -name '*.png'); do
+grep -oh '<img[^>]*>' $html | grep -vE ' alt(=|[ >])' && fail "img without alt"
+find "$out/a" \( -name '*.webp' -o -name '*.jpg' -o -name '*.png' \) | while IFS= read -r i; do
   w=$(sips -g pixelWidth "$i" | awk '/pixelWidth/{print $2}')
   [ "$w" -le 1600 ] || fail "$i is ${w}px wide"
-done
+done || exit 1
 
 # 2b. Every indexable page: one h1, title, description, canonical; titles unique.
 titles=""
@@ -60,13 +65,15 @@ for project in "$out/a"/work/*/index.html; do
   grep -q '<img ' "$project" || fail "no photo in $project"
 done
 
-# 3. With a form endpoint: real form, required name + phone.
-HUGO_PARAMS_FORMACTION=https://formspree.io/f/test hugo --minify --quiet -d "$out/b" || fail "build with formAction"
+# 3. With a form endpoint and phone: real form, required name + phone, tel/sms links.
+HUGO_PARAMS_FORMACTION=https://formspree.io/f/test HUGO_PARAMS_PHONE="479-555-0100" hugo --minify --quiet -d "$out/b" || fail "build with formAction"
 f="$out/b/index.html"
 grep -Eq 'action="?https://formspree.io/f/test' "$f" || fail "form action not set"
 grep -Eq '<input[^>]*name="?name"?[^>]*required' "$f" || fail "name not required"
 grep -Eq '<input[^>]*name="?phone"?[^>]*required' "$f" || fail "phone not required"
 grep -q '<form' "$out/b/barn-doors/index.html" || fail "/barn-doors/ has no quote form"
+grep -q 'href=tel:4795550100\|href="tel:4795550100"' "$f" || fail "tel link missing when phone is set"
+grep -q 'href=sms:4795550100\|href="sms:4795550100"' "$f" || fail "sms link missing when phone is set"
 
 # 4. Real photo drops: Finder junk and a sideways phone photo (EXIF orientation 6) must still work.
 src="$out/src"; mkdir "$src"; cp -R hugo.toml layouts assets static content "$src"/

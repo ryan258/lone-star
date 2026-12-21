@@ -11,7 +11,7 @@
   {{ $proj := . }}
   <li>
     <a href="{{ .RelPermalink }}">
-      {{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ partial "img.html" (dict "res" . "alt" $proj.Title "sizes" "(min-width: 60em) 33vw, 50vw") }}{{ end }}
+      {{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ partial "img.html" (dict "res" . "alt" "" "sizes" "(min-width: 60em) 33vw, 50vw") }}{{ end }}
       <h2>{{ .Title }}</h2>
     </a>
   </li>

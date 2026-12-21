@@ -37,7 +37,7 @@
     {{ range first 3 (where site.RegularPages "Section" "work").ByWeight }}
     <li><a href="{{ .RelPermalink }}">
       {{ $project := . }}
-      {{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ partial "img.html" (dict "res" . "alt" $project.Title "sizes" "(min-width: 60em) 33vw, 100vw") }}{{ end }}
+      {{ with .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ partial "img.html" (dict "res" . "alt" "" "sizes" "(min-width: 60em) 33vw, 100vw") }}{{ end }}
       <h3>{{ .Title }}</h3>
     </a></li>
     {{ end }}
