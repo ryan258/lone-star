@@ -18,7 +18,7 @@ grep -q 'og:title' "$f" || fail "no Open Graph tags"
 [ -f "$out/a/robots.txt" ] || fail "no robots.txt"
 grep -q '^Sitemap: ' "$out/a/robots.txt" || fail "robots.txt missing Sitemap"
 grep -Eq 'og:url|rel="?canonical' "$out/a/404.html" && fail "404.html has canonical or og:url"
-grep -Eq 'href="?/work/"?[^>]*aria-current="?true' "$out/a/work/split-x/index.html" || fail "nested /work/ page missing aria-current on Work nav"
+grep -Eq '<summary[^>]*aria-current="?true' "$out/a/signs/index.html" || fail "/signs/ missing aria-current on Other work nav"
 [ "$(grep -o 'fetchpriority=' "$f" | wc -l | tr -d ' ')" = 1 ] || fail "home should have exactly one eager image"
 grep -Eq 'href="?/css/worksheet\.min\.[a-f0-9]+\.css"?[^>]*integrity=' "$out/a/doorway-worksheet/index.html" || fail "worksheet CSS not fingerprinted"
 if ! grep -Eq '^phone *= *"[^"]+"' hugo.toml; then
@@ -67,7 +67,7 @@ done
 
 # 3. With a form endpoint and phone: real form, required name + phone, tel/sms links.
 HUGO_PARAMS_FORMACTION=https://formspree.io/f/test HUGO_PARAMS_PHONE="479-555-0100" hugo --minify --quiet -d "$out/b" || fail "build with formAction"
-f="$out/b/index.html"
+f="$out/b/quote/index.html"
 grep -Eq 'action="?https://formspree.io/f/test' "$f" || fail "form action not set"
 grep -Eq '<input[^>]*name="?name"?[^>]*required' "$f" || fail "name not required"
 grep -Eq '<input[^>]*name="?phone"?[^>]*required' "$f" || fail "phone not required"
